@@ -111,7 +111,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "PYTHONPATH=competition/circuit python -m circuit_rlvr.halo_eval --model Qwen/Qwen3-4B-Instruct-2507 --adapter pradeepbord/qwen3-4b-circuit-rlvr --eval-file competition/circuit/eval.jsonl --seed 0"
   eval_data: "pradeepbord/circuit-rlvr-halo (eval.jsonl, 34 tasks)"
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/appleton_a51105/status/2128781749014663470"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +138,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
