@@ -2,6 +2,8 @@
 
 **Track:** `ft-hf` · **Partner track:** `modal` · **Team lead:** @githubpradeep
 
+**Final code branch:** `work` in <https://github.com/githubpradeep/halo>.
+
 ## What the model does
 
 The model is given a Boolean or arithmetic function over a finite input domain and
