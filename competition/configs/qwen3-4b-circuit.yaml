@@ -1,0 +1,47 @@
+# SFT Qwen3-4B on the Circuit RLVR dataset, for the Halo Competition ft-hf track.
+#
+# Launch from the repo root inside the Halo image:
+#   halo launch sft competition/configs/qwen3-4b-circuit.yaml
+#
+# The dataset is public: https://huggingface.co/datasets/pradeepbord/circuit-rlvr-halo
+# Every target was filtered through the exact circuit grader before training.
+
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- pradeepbord/circuit-rlvr-halo
+conversation_field: prompt
+assistant_message_template: "<|im_start|>assistant\n"
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 8
+num_train_epochs: 4.0
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 32
+max_length: 16384
+packing: false
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Output ---
+output_dir: checkpoints/qwen3-4b-circuit
+logging_steps: 1
+save_strategy: epoch
+save_only_model: true
+report_to: none
